@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz App - Human Body</title>
+
+  <!-- Basic Styling -->
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 700px;
+      margin: 40px auto;
+      background: #fff;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+
+    .question {
+      margin-bottom: 25px;
+      padding: 15px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+    }
+
+    .question h3 {
+      margin-bottom: 10px;
+    }
+
+    label {
+      display: block;
+      margin: 6px 0;
+      cursor: pointer;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      font-size: 16px;
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #1e4ed8;
+    }
+
+    #result {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Human Body Quiz</h1>
+
+    <!-- Quiz Form -->
+    <form id="quizForm">
+
+      <!-- Question 1 -->
+      <div class="question">
+        <h3>1. Which is the largest bone in the human body?</h3>
+
+        <label>
+          <input type="radio" name="q1" value="Femur">
+          Femur
+        </label>
+
+        <label>
+          <input type="radio" name="q1" value="Tibia">
+          Tibia
+        </label>
+
+        <label>
+          <input type="radio" name="q1" value="Humerus">
+          Humerus
+        </label>
+
+        <label>
+          <input type="radio" name="q1" value="Radius">
+          Radius
+        </label>
+
+        <label>
+          <input type="radio" name="q1" value="Ulna">
+          Ulna
+        </label>
+      </div>
+
+
+      <!-- Question 2 -->
+      <div class="question">
+        <h3>2. Which organ pumps blood in the human body?</h3>
+
+        <label>
+          <input type="radio" name="q2" value="Liver">
+          Liver
+        </label>
+
+        <label>
+          <input type="radio" name="q2" value="Heart">
+          Heart
+        </label>
+
+        <label>
+          <input type="radio" name="q2" value="Lungs">
+          Lungs
+        </label>
+
+        <label>
+          <input type="radio" name="q2" value="Kidney">
+          Kidney
+        </label>
+      </div>
+
+
+      <!-- Question 3 -->
+      <div class="question">
+        <h3>3. How many bones are there in the adult human body?</h3>
+
+        <label>
+          <input type="radio" name="q3" value="196">
+          196
+        </label>
+
+        <label>
+          <input type="radio" name="q3" value="206">
+          206
+        </label>
+
+        <label>
+          <input type="radio" name="q3" value="210">
+          210
+        </label>
+
+        <label>
+          <input type="radio" name="q3" value="220">
+          220
+        </label>
+      </div>
+
+
+      <!-- Question 4 -->
+      <div class="question">
+        <h3>4. Which part of the brain controls balance?</h3>
+
+        <label>
+          <input type="radio" name="q4" value="Cerebrum">
+          Cerebrum
+        </label>
+
+        <label>
+          <input type="radio" name="q4" value="Cerebellum">
+          Cerebellum
+        </label>
+
+        <label>
+          <input type="radio" name="q4" value="Medulla">
+          Medulla
+        </label>
+
+        <label>
+          <input type="radio" name="q4" value="Pons">
+          Pons
+        </label>
+      </div>
+
+
+      <!-- Question 5 -->
+      <div class="question">
+        <h3>5. Which gas is mainly responsible for respiration?</h3>
+
+        <label>
+          <input type="radio" name="q5" value="Carbon Dioxide">
+          Carbon Dioxide
+        </label>
+
+        <label>
+          <input type="radio" name="q5" value="Nitrogen">
+          Nitrogen
+        </label>
+
+        <label>
+          <input type="radio" name="q5" value="Oxygen">
+          Oxygen
+        </label>
+
+        <label>
+          <input type="radio" name="q5" value="Hydrogen">
+          Hydrogen
+        </label>
+      </div>
+
+
+      <!-- Submit Button -->
+      <button type="button" onclick="checkAnswers()">Submit Quiz</button>
+
+    </form>
+
+    <!-- Result -->
+    <div id="result"></div>
+
+  </div>
+
+
+  <!-- JavaScript for Evaluation -->
+  <script>
+    function checkAnswers() {
+      let score = 0;
+
+      // Correct answers
+      const answers = {
+        q1: "Femur",
+        q2: "Heart",
+        q3: "206",
+        q4: "Cerebellum",
+        q5: "Oxygen"
+      };
+
+      // Check each answer
+      for (let key in answers) {
+        const selected = document.querySelector(`input[name="${key}"]:checked`);
+
+        if (selected && selected.value === answers[key]) {
+          score++;
+        }
+      }
+
+      // Display result
+      const resultDiv = document.getElementById("result");
+      resultDiv.innerHTML = `You scored ${score} out of 5`;
+    }
+  </script>
+
+</body>
+</html>
